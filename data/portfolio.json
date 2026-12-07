@@ -1,0 +1,132 @@
+{
+  "personalInfo": {
+    "fullName": "Geuel Morillon",
+    "role": "BSIT Student & Aspiring IT Professional",
+    "heroName": "Hello! I'm Geuel Morillon.",
+    "tagline": "I'm interested in software development, web technologies, backend engineering, and building practical digital solutions that address real-world problems.",
+    "profileImage": "images/profile.jpg",
+    "profileAlt": "Portrait of Geuel Morillon",
+    "email": "geuelmorillon@gmail.com",
+    "ctaText": "See my projects",
+    "ctaLink": "#projects",
+    "siteDescription": "Personal portfolio of Geuel Morillon, a third-year BSIT student at Caraga State University.",
+    "about": [
+      "I am a third-year Bachelor of Science in Information Technology student at Caraga State University – Main Campus, under the College of Computing and Information Sciences.",
+      "My interests include software development, web technologies, backend systems, database management, and automation. I enjoy turning ideas into practical applications, exploring new technologies, and learning through hands-on development.",
+      "I consider myself adaptable, observant, and compassionate. I value meaningful connections, continuous learning, and opportunities to use technology to make everyday processes more efficient."
+    ],
+    "interests": [
+      "Web Development",
+      "Backend Development",
+      "Database Management",
+      "API Development",
+      "Artificial Intelligence",
+      "Automation",
+      "Software Development",
+      "Cycling",
+      "Hiking",
+      "Swimming",
+      "Home Workouts",
+      "Sepak Takraw",
+      "Volleyball",
+      "Badminton",
+      "OPM",
+      "Phonk",
+      "Jazz",
+      "Classical Music",
+      "Guitar",
+      "Bass Guitar",
+      "Violin",
+      "Piano"
+    ],
+    "goals": "My goal is to continuously strengthen my software development skills, deepen my understanding of backend engineering and database systems, and create reliable, accessible, and practical applications. I also aim to gain real-world experience through collaborative projects and continuous learning."
+  },
+  "socialLinks": [
+    { "platform": "GitHub", "url": "https://github.com/koigeel27", "label": "github.com/koigeel27" },
+    { "platform": "LinkedIn", "url": "https://www.linkedin.com/in/geuel-morillon-125a13415/", "label": "Geuel Morillon on LinkedIn" },
+    { "platform": "Facebook", "url": "https://www.facebook.com/share/1DrcQowThG/", "label": "Facebook profile" }
+  ],
+  "skills": [
+    { "category": "Programming Languages & Web Technologies", "items": ["HTML", "CSS", "JavaScript", "TypeScript", "PHP", "Python", "SQL"] },
+    { "category": "Frameworks & Backend Technologies", "items": ["React", "Vite", "Vue", "Nuxt", "Pinia", "Node.js", "NestJS", "Flask", "Supabase"] },
+    { "category": "Databases", "items": ["PostgreSQL", "MySQL"] },
+    { "category": "Development & Testing Tools", "items": ["Git", "GitHub", "VS Code", "Postman", "XAMPP", "pgAdmin"] },
+    { "category": "Productivity & Automation", "items": ["Microsoft Office", "Google Workspace", "Canva", "Notion", "Trello", "Zapier", "Make"] }
+  ],
+  "education": [
+    {
+      "institution": "Caraga State University - Main Campus",
+      "program": "Bachelor of Science in Information Technology - Third Year, Section AIBJ1",
+      "years": "Currently Pursuing",
+      "description": "College of Computing and Information Sciences (CCIS). Coursework and projects focus on information technology, web development, databases, backend systems, and software solutions."
+    },
+    {
+      "institution": "Butuan City Senior High School - Stand Alone",
+      "program": "Science, Technology, Engineering, and Mathematics (STEM)",
+      "years": "Senior High School",
+      "description": "Completed senior high school under the STEM strand."
+    },
+    {
+      "institution": "Butuan City School of Arts and Trades - Taguibo Campus",
+      "years": "Junior High School",
+      "program": "School Attended",
+      "description": "Previously attended this campus before continuing studies at Butuan City Senior High School - Stand Alone."
+    },
+    {
+      "institution": "Pianing Elementary School",
+      "program": "Elementary Education",
+      "years": "Elementary",
+      "description": "Completed elementary education."
+    }
+  ],
+  "projects": [
+    {
+      "title": "Campus Lost & Found Management System",
+      "subject": "IT 109",
+      "team": "PMS Systems",
+      "description": "A university-focused platform for reporting, discovering, and claiming lost items, with workflows designed to support item recovery and return.",
+      "details": "A microservice-oriented React and Vite application organized around Accounts, Items, and Claims services. Supabase provides authentication and hosted data services, with Edge Functions, PostgreSQL RPC, signed webhooks, audit logging, private image storage, and a system health coordinator.",
+      "status": "Academic implementation; outstanding live smoke and security acceptance tests remain.",
+      "image": "images/project1.png",
+      "imageAlt": "Campus Lost and Found dashboard interface",
+      "technologies": ["React", "Vite", "JavaScript", "Supabase", "PostgreSQL", "Edge Functions", "Supabase Auth", "Resend"],
+      "link": "https://github.com/Caeilanlightwood77/it109_emfv1/tree/emfv1-pmssystems"
+    },
+    {
+      "title": "AgriTrack - Harvest Logbook",
+      "subject": "ITE 18",
+      "description": "A responsive agricultural harvest logbook designed to organize crop records and harvest activities through role-based interfaces.",
+      "details": "The documented full-stack architecture uses Nuxt 3, Vue 3, TypeScript, Pinia, NestJS, TypeORM, and PostgreSQL. Supplied captures demonstrate the frontend's login, dashboards, crop management, and harvest workflows. The available frontend uses a bundled in-memory mock API; database persistence and deployed backend integration have not been verified.",
+      "status": "Frontend flows demonstrated with mock API; backend integration is not confirmed.",
+      "image": "images/project2.jpg",
+      "imageAlt": "AgriTrack dashboard and harvest logbook interface",
+      "technologies": ["Nuxt 3", "Vue 3", "TypeScript", "Pinia", "NestJS", "TypeORM", "PostgreSQL"],
+      "links": [
+        { "label": "Frontend Repository", "url": "https://github.com/koigeel27/agritrack-frontend" },
+        { "label": "Backend Repository", "url": "https://github.com/koigeel27/agritrack-api" }
+      ]
+    },
+    {
+      "title": "Student Management REST API",
+      "subject": "IT 110",
+      "description": "A PHP and MySQL REST API that supports CRUD operations for student records, with request validation and Postman-based testing.",
+      "details": "Implemented GET, POST, PUT, and DELETE operations with JSON parsing, input validation, parameterized PDO queries, HTTP status codes, and error handling. Supplied testing evidence covers successful operations, nonexistent records, invalid input, malformed JSON, and invalid program or year values across 25 documented student records.",
+      "status": "CRUD and validation behavior documented with Postman evidence.",
+      "image": "images/project3.jpg",
+      "imageAlt": "Student REST API GET all students response",
+      "technologies": ["PHP", "MySQL", "PDO", "XAMPP", "Postman", "JSON"],
+      "link": "https://github.com/koigeel27/Student-REST-API"
+    },
+    {
+      "title": "Driver Drowsiness Detection System",
+      "subject": "CSC 126",
+      "description": "A computer vision application that analyzes eye closure using facial landmarks to detect prolonged signs of possible drowsiness.",
+      "details": "The supplied documentation describes Eye Aspect Ratio (EAR) monitoring, awake and eyes-closed states, drowsy alerts, CSV alert recording, multiple-face handling, and face visibility monitoring. Testing documentation covers 30-second eyes-open, normal blinks, repeated two-second and one-second closures, stopwatch timing, and behavior after reopening eyes.",
+      "status": "Testing documentation supplied; application source code was not supplied and the system is not a certified safety product.",
+      "image": "images/project4.jpg",
+      "imageAlt": "Drowsiness detection face monitoring test image",
+      "technologies": ["Python", "OpenCV", "MediaPipe", "Face Landmarker", "Eye Aspect Ratio"],
+      "link": "https://github.com/cnomadx/drowsiness-detector"
+    }
+  ]
+}
