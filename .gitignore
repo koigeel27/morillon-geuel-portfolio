@@ -1,0 +1,27 @@
+﻿# Local Python environment
+.venv/
+venv/
+
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and caches
+*.log
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Original design reference files (not needed by the website)
+Portfolio Design (Community)/

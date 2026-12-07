@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Geuel Morillon | Portfolio</title>
+  <meta name="description" content="Personal portfolio of Geuel Morillon, a third-year BSIT student at Caraga State University.">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Apply saved theme before paint to avoid a flash
+    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" id="brand">Portfolio</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch to dark mode"></button>
+        <button id="menu-toggle" class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span class="bars" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="status" class="status" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Loading portfolio…</p>
+    </div>
+
+    <div id="content" hidden>
+      <section id="home" class="hero" aria-labelledby="hero-name">
+        <div class="hero-text">
+          <p id="hero-role" class="hero-role"></p>
+          <h1 id="hero-name"></h1>
+          <p id="hero-tagline" class="hero-tagline"></p>
+          <div class="hero-actions">
+            <a id="hero-cta" class="btn" href="#projects"></a>
+            <a id="hero-github" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img id="hero-img" width="400" height="400" alt="">
+        </figure>
+      </section>
+
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About Me</h2>
+        <div class="about-grid">
+          <div id="about-text" class="prose"></div>
+          <aside class="panel" aria-labelledby="interests-title">
+            <h3 id="interests-title">Interests</h3>
+            <ul id="interests" class="chips"></ul>
+            <h3>Goals</h3>
+            <p id="goals"></p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills</h2>
+        <div id="skills-list" class="grid cols-3"></div>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <div class="toolbar">
+          <label class="search">
+            <span class="visually-hidden">Search projects</span>
+            <input id="project-search" type="search" placeholder="Search projects" autocomplete="off">
+          </label>
+          <div id="project-filters" class="filters" role="group" aria-label="Filter projects by technology"></div>
+        </div>
+        <p id="project-count" class="muted" aria-live="polite"></p>
+        <div id="projects-list" class="grid cols-3"></div>
+        <p id="projects-empty" class="muted" hidden>No projects match your search. Clear the search or choose "All".</p>
+      </section>
+
+      <section id="education" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <div id="education-list" class="timeline"></div>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <div class="contact-grid">
+          <p class="contact-lead">I'm always open to connecting with fellow developers, collaborating on projects, and exploring opportunities to learn and grow. Feel free to reach out through any of the platforms below.</p>
+          <ul id="contact-list" class="contact-list"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="project-dialog" class="project-dialog" aria-labelledby="project-dialog-title">
+    <button id="project-dialog-close" class="dialog-close" type="button" aria-label="Close project details">×</button>
+    <div id="project-dialog-content"></div>
+  </dialog>
+
+  <footer class="site-footer">
+    <p id="footer-text"></p>
+  </footer>
+
+  <button id="back-to-top" class="to-top" type="button" aria-label="Back to top" hidden>↑</button>
+</body>
+</html>
