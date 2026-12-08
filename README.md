@@ -7,84 +7,137 @@
 **Course:** IT 110 – Final Project
 
 ## Description
-A personal portfolio website whose content is loaded from `data/portfolio.json`
-with `fetch()` and rendered into the page with vanilla JavaScript. The HTML only
-holds the semantic structure and empty containers.
+
+A responsive personal portfolio website built with HTML, CSS, vanilla JavaScript, and JSON. Portfolio content is stored in `data/portfolio.json`, retrieved using JavaScript `fetch()`, and dynamically rendered into semantic HTML elements.
 
 ## Links
-- GitHub: https://github.com/koigeel27
-- LinkedIn: https://www.linkedin.com/in/geuel-morillon-125a13415/
-- Facebook: https://www.facebook.com/share/1DrcQowThG/
+
+- **Live Website:** https://koigeel27.github.io/morillon-geuel-portfolio/
+- **GitHub Repository:** https://github.com/koigeel27/morillon-geuel-portfolio
+- **GitHub Profile:** https://github.com/koigeel27
+- **LinkedIn:** https://www.linkedin.com/in/geuel-morillon-125a13415/
+- **Facebook:** https://www.facebook.com/share/1DrcQowThG/
 
 ## Technologies
-HTML5, CSS3 (Flexbox, Grid, media queries), vanilla JavaScript, JSON, GitHub Pages.
+
+- HTML5
+- CSS3 (Flexbox, Grid, and media queries)
+- JavaScript (ES6+)
+- JSON
+- Git and GitHub
+- GitHub Pages
 
 ## Features
-- JSON → `fetch()` → DOM rendering for hero, about, skills, projects, education, contact, and footer
-- Loading indicator and a visible error message with a retry button
-- Project filter by technology (buttons are generated from the data)
+
+- JSON-driven portfolio content using `fetch()`
+- Dynamic rendering of personal information, social links, skills, education, and projects
+- Loading indicator and visible error message with retry functionality
+- Project filtering by technology
 - Project search
-- Dark / light mode, remembered between visits
-- Mobile menu
+- Dark and light theme switching with saved preference
+- Responsive mobile navigation
 - Active navigation link while scrolling
+- Project details dialog
 - Back-to-top button
-- Semantic HTML, skip link, visible focus styles, descriptive alt text
+- Semantic HTML structure and accessible navigation features
 
-## Edit the portfolio data
-Open `data/portfolio.json`. The personal details, interests, skills, education, social links, and projects are loaded from this file. Save the file and refresh the page after making changes.
+## Project Structure (Overview)
 
-## Replace images
-- Replace `images/profile.jpg` with the desired portrait. Keep the filename so `portfolio.json` does not need a path change.
-- Replace `images/project1.jpg`, `images/project2.jpg`, and `images/project3.jpg` with actual project screenshots when available.
-- `project4.jpg` is optional and is not included because no AgriTrack screenshot was supplied.
+```text
+Morillon_Geuel_AIBJ1/
+├── assets/
+├── css/
+│   └── style.css
+├── data/
+│   └── portfolio.json
+├── images/
+│   ├── profile.jpg
+│   ├── project1.png
+│   ├── project2.jpg
+│   ├── project3.jpg
+│   └── project4.jpg
+├── js/
+│   └── script.js
+├── screenshots/
+│   ├── desktop.png
+│   └── mobile.png
+├── index.html
+└── README.md
+```
 
-## Run locally
-`fetch()` requires an HTTP server. Open a terminal in this project folder and run:
+## Projects
+
+The portfolio presents four academic and development projects:
+
+1. **Campus Lost & Found Management System** – A platform for reporting, discovering, and claiming lost items.
+2. **AgriTrack – Harvest Logbook** – An agricultural logbook interface for managing crop and harvest records. The demonstrated frontend uses a mock API; backend integration and database persistence are not confirmed.
+3. **Student Management REST API** – A PHP and MySQL REST API project focused on student record management.
+4. **Driver Drowsiness Detection System** – A computer vision project that analyzes eye closure using facial landmarks.
+
+Project descriptions, technologies, images, and repository links are maintained in the portfolio JSON data.
+
+## Editing Portfolio Content
+
+Open `data/portfolio.json` to update personal information, social links, skills, education, and projects.
+
+The website retrieves the JSON data and renders the corresponding content. Adding or updating portfolio entries should generally be done in the JSON file rather than manually editing the HTML.
+
+## Replacing Images
+
+The following image files are used by the portfolio:
+
+- `images/profile.jpg` – Profile portrait
+- `images/project1.png` – Campus Lost & Found project
+- `images/project2.jpg` – AgriTrack project
+- `images/project3.jpg` – Student REST API project
+- `images/project4.jpg` – Driver Drowsiness Detection project
+
+Keep the filenames unchanged when replacing images unless the corresponding paths in `data/portfolio.json` are also updated.
+
+## Running Locally
+
+The website uses `fetch()` to retrieve its JSON data, so it should be opened through a local HTTP server rather than directly using `file://`.
+
+From the project folder, run:
 
 ```powershell
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000`.
+Then open:
 
-## Testing
-Check JSON parsing, JavaScript syntax, navigation, project filtering and search, theme switching, the mobile menu, responsive layouts, contact links, browser console errors, and missing resources. For screenshot capture, use desktop and mobile browser views and save them as `screenshots/desktop.png` and `screenshots/mobile.png`.
+http://localhost:8000
 
-## UI kit integration
-The supplied Portfolio Design (Community) assets are organized under `assets/`.
-The dark-purple visual redesign uses kit backgrounds, gradients, decorative
-elements, and skill imagery while retaining the original JSON-driven architecture.
+## Testing and Verification
 
-The supplied portrait at `pfp.jpeg` is used as `images/profile.jpg`.
-Portfolio-ready project screenshots are supplied under `images/project1.png`
-and `images/project2.jpg` through `images/project4.jpg`.
+The following checks have been performed during development:
 
-## Testing
-Run a local server from this folder:
+- Portfolio JSON parsing
+- JavaScript syntax validation
+- Local HTTP server access
+- Image file existence, format, and decoding checks
+- Live website image resource availability
+- Desktop layout review
 
-```powershell
-python -m http.server 8000
-```
+Additional checks before submission should include:
 
-Open `http://localhost:8000` and verify project search/filtering, theme switching,
-the mobile menu, navigation, social links, and responsive layout.
+- Test navigation, project search, and technology filters.
+- Test theme switching and mobile navigation.
+- Review desktop, tablet, and mobile layouts.
+- Check for horizontal overflow and browser console errors.
+- Verify project, email, and social links.
+- Complete the live JSON modification demonstration required by the project.
 
-## Testing Report
-- Passed: `data/portfolio.json` parsed successfully with `ConvertFrom-Json`.
-- Passed: `js/script.js` passed `node --check`.
-- Passed: the local HTTP server returned HTTP 200 for the page and JSON.
-- Passed: browser rendering loaded the Geuel Morillon profile, all sections, and four project cards.
-- Passed: project search for "Python" returned exactly one project.
-- Passed: the mobile menu opened and closed in the mobile viewport.
-- Passed: theme switching changed the saved theme state.
-- Passed: all four portfolio-ready project images loaded in the browser.
-- Passed: the Campus Lost & Found card uses the supplied dashboard screenshot.
-- Passed: project details dialog opened and rendered the selected project's description.
-- Passed: PHP project search returned one project.
-- Passed: no horizontal overflow was detected at a 390px mobile viewport.
-- Passed: all supplied social and email links were rendered from the JSON data.
-- Documented limitation: Campus Lost & Found live smoke and security acceptance tests remain outstanding.
-- Documented limitation: AgriTrack visible frontend captures use an in-memory mock API; backend database persistence is not claimed.
+## Screenshots
 
-## Credits
-Design and code prepared for the IT 110 final project.
+The `screenshots/` folder contains the desktop and mobile screenshots prepared for project documentation and submission.
+
+## Credits and Acknowledgment
+
+The visual design reference for this portfolio was adapted from the supplied **Portfolio Design (Community)** reference material, originally associated with Ibrahim Memon.
+
+The reference was used for design inspiration and selected visual elements. The portfolio content, personal information, project descriptions, JSON-driven architecture, and website implementation were adapted and developed for this IT 110 Final Project.
+
+**Original design reference:** Portfolio Design (Community) — Ibrahim Memon.
+
+All original design ownership and applicable licensing rights remain with their respective creators.
