@@ -103,7 +103,6 @@
   function projectCard(pr, index) {
     const subject = projectSubjectText(pr);
     const linkNote = typeof pr.linkNote === 'string' ? pr.linkNote.trim() : '';
-    const hasLink = Boolean((pr.links && pr.links.length) || pr.link);
     const projectLinks = (pr.links && pr.links.length
       ? pr.links.map(link => h('a', {
           class: 'link',
@@ -135,7 +134,7 @@
         h('p', { text: pr.description }),
         h('ul', { class: 'chips small' }, pr.technologies.map(t => h('li', { text: t }))),
         h('div', { class: 'project-links' },
-          !hasLink && linkNote ? h('span', { class: 'project-link-note', text: linkNote }) : null,
+          linkNote ? h('span', { class: 'project-link-note', text: linkNote }) : null,
           projectLinks
         )
       )
@@ -281,7 +280,6 @@
       const links = (project.links || (project.link ? [{ label: 'View project', url: project.link }] : []))
         .map(link => h('a', { class: 'btn', href: link.url, target: '_blank', rel: 'noopener noreferrer', text: link.label }));
       const linkNote = typeof project.linkNote === 'string' ? project.linkNote.trim() : '';
-      const hasLink = Boolean(links.length || project.link);
       const image = typeof project.image === 'string' ? project.image.trim() : '';
       const description = [project.details, project.description]
         .find(value => typeof value === 'string' && value.trim())?.trim();
@@ -301,7 +299,7 @@
         ] : []),
         ...(status ? [h('p', { class: 'project-status', text: status })] : []),
         ...(links.length ? [h('div', { class: 'dialog-actions' }, links)] : []),
-        ...(!hasLink && linkNote ? [h('p', { class: 'dialog-link-note', text: linkNote })] : [])
+        ...(linkNote ? [h('p', { class: 'dialog-link-note', text: linkNote })] : [])
       );
       if (typeof dialog.showModal === 'function') dialog.showModal();
       else dialog.setAttribute('open', '');

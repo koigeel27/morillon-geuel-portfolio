@@ -70,6 +70,7 @@ Morillon_Geuel_AIBJ1/
 The portfolio presents four academic and development projects:
 
 1. **Campus Lost & Found Management System** – A platform for reporting, discovering, and claiming lost items.
+   - [Source repository is private](https://github.com/Caeilanlightwood77/it109_emfv1/tree/emfv1-pmssystems); access is limited to repository members.
 2. **AgriTrack – Harvest Logbook** – An agricultural logbook interface for managing crop and harvest records. The demonstrated frontend uses a mock API; backend integration and database persistence are not confirmed.
 3. **Student Management REST API** – A PHP and MySQL REST API project focused on student record management.
 4. **Driver Drowsiness Detection System** – A computer vision project that analyzes eye closure using facial landmarks.
