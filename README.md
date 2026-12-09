@@ -52,7 +52,7 @@ Morillon_Geuel_AIBJ1/
 │   └── portfolio.json
 ├── images/
 │   ├── profile.jpg
-│   ├── project1.png
+│   ├── project1.jpg
 │   ├── project2.jpg
 │   ├── project3.jpg
 │   └── project4.jpg
@@ -104,7 +104,7 @@ The website retrieves the JSON data and renders the corresponding content. Addin
 The following image files are used by the portfolio:
 
 - `images/profile.jpg` – Profile portrait
-- `images/project1.png` – Campus Lost & Found project
+- `images/project1.jpg` – Campus Lost & Found project
 - `images/project2.jpg` – AgriTrack project
 - `images/project3.jpg` – Student REST API project
 - `images/project4.jpg` – Driver Drowsiness Detection project
@@ -127,23 +127,13 @@ http://localhost:8000
 
 ## Testing and Verification
 
-The following checks have been performed during development:
+The following checks were run for this update:
 
-- Portfolio JSON parsing
-- JavaScript syntax validation
-- Local HTTP server access
-- Image file existence, format, and decoding checks
-- Live website image resource availability
-- Desktop layout review
-
-Additional checks before submission should include:
-
-- Test navigation, project search, and technology filters.
-- Test theme switching and mobile navigation.
-- Review desktop, tablet, and mobile layouts.
-- Check for horizontal overflow and browser console errors.
-- Verify project, email, and social links.
-- Complete the live JSON modification demonstration required by the project.
+- `node --check js/script.js` passed. `data/portfolio.json` parsed successfully; required root keys, all four projects and their required fields, exact education values, the Campus Lost & Found private-link note, and the AgriTrack links were verified.
+- With cache disabled, light and dark themes were checked at 1440 × 900, 768 × 1024, and 390 × 844. All sections rendered, the exact education years appeared, all images decoded (including `images/project1.jpg`), and there were no visible `undefined`/`null` values, console errors, or failed requests. Search opened the matching project details; Escape and the close button dismissed the dialog.
+- A browser-routed JSON response containing an additional project, skill, social link, and education record rendered all four additions without editing the saved JSON file.
+- Classic and overlay scrollbar measurements were taken in both themes at widths 861, 900, 1000, 1100, 1240, and 1440. The horizontal scroll range was 2 px at 861–1100 and 0 px at 1240 and 1440. Hero captures were saved outside the project folder at 1000 and 1100 px in both themes and scrollbar modes.
+- Screenshot sampling of the 2 px active-navigation underline measured 15.15:1 contrast in light mode and 16.71:1 in dark mode against the adjacent active-link background.
 
 ## Screenshots
 
@@ -151,10 +141,8 @@ The `screenshots/` folder contains 19 PNG screenshots: seven desktop captures at
 
 ## Credits and Acknowledgment
 
-The visual design of this portfolio was inspired by the supplied **Portfolio Design (Community)** reference material. The original reference displays the name **Ibrahim Memon** and identifies the design as a software engineer portfolio.
+The visual layout of this portfolio was informed by the supplied reference file `Portfolio Design (Community)/Portfolio Design (Community).pdf`. Its PDF title metadata is **Website Design**, and the file identifies Figma as the producer and creator software. The name **Ibrahim Memon** appears in the design content; however, the supplied material does not identify him in its metadata as the creator, so authorship could not be independently verified.
 
-Selected visual elements and layout ideas were used as design inspiration. The personal information, portfolio content, project descriptions, JSON-driven architecture, and website implementation were adapted and developed for this IT 110 Final Project.
+No original source URL was present in the supplied PDF or reference folder. License and usage terms could not be verified from the supplied material. This project does not claim that the reference is open-source or freely licensed.
 
-**Original reference:** Portfolio Design (Community) — Website Design (Figma PDF).
-
-The original reference and its design elements remain attributable to their respective creators and rights holders. This project does not claim ownership of the original reference design.
+The personal information, portfolio content, project descriptions, JSON-driven architecture, and website implementation were developed for this IT 110 Final Project. The reference design remains the work of its unverified creator.
