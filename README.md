@@ -137,7 +137,7 @@ The following checks were run for this update:
 
 ## Screenshots
 
-The `screenshots/` folder contains 19 readable PNG files: seven desktop images at 1440 × 900 and twelve mobile images at 390 × 844. All 19 files were checked for PNG decoding and dimensions.
+`screenshots/desktop.png` (1440 x 900) and `screenshots/mobile.png` (390 x 844) were captured from the deployed site at https://koigeel27.github.io/morillon-geuel-portfolio/.
 
 ## Credits and Acknowledgment
 
