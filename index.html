@@ -8,7 +8,14 @@
   <link rel="stylesheet" href="css/style.css">
   <script>
     // Apply saved theme before paint to avoid a flash
-    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    try {
+      const savedTheme = localStorage.getItem('theme');
+      document.documentElement.dataset.theme = savedTheme ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch (e) {
+      document.documentElement.dataset.theme =
+        matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
   </script>
   <script src="js/script.js" defer></script>
 </head>
@@ -17,7 +24,7 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#home" id="brand">Portfolio</a>
+      <a class="brand" href="#home" id="brand"></a>
       <nav id="site-nav" class="site-nav" aria-label="Main navigation">
         <ul>
           <li><a href="#home">Home</a></li>
@@ -51,7 +58,7 @@
           <p id="hero-tagline" class="hero-tagline"></p>
           <div class="hero-actions">
             <a id="hero-cta" class="btn" href="#projects"></a>
-            <a id="hero-github" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a id="hero-github" class="btn btn-secondary" target="_blank" rel="noopener noreferrer"></a>
           </div>
         </div>
         <figure class="hero-figure">
@@ -99,7 +106,7 @@
       <section id="contact" aria-labelledby="contact-title">
         <h2 id="contact-title">Contact</h2>
         <div class="contact-grid">
-          <p class="contact-lead">I'm always open to connecting with fellow developers, collaborating on projects, and exploring opportunities to learn and grow. Feel free to reach out through any of the platforms below.</p>
+          <p id="contact-lead" class="contact-lead"></p>
           <ul id="contact-list" class="contact-list"></ul>
         </div>
       </section>

@@ -27,26 +27,52 @@
       throw new Error(`Could not load ${DATA_URL} (HTTP ${response.status}).`);
     }
     const data = await response.json();
+    if (!data || typeof data !== 'object' || Array.isArray(data)) {
+      throw new Error('portfolio.json: root must be an object.');
+    }
     ['personalInfo', 'socialLinks', 'skills', 'education', 'projects'].forEach(key => {
       if (!(key in data)) throw new Error(`portfolio.json is missing "${key}".`);
+    });
+    if (!data.personalInfo || typeof data.personalInfo !== 'object' || Array.isArray(data.personalInfo)) {
+      throw new Error('portfolio.json: "personalInfo" must be an object.');
+    }
+    ['socialLinks', 'skills', 'education', 'projects'].forEach(key => {
+      if (!Array.isArray(data[key])) throw new Error(`portfolio.json: "${key}" must be a list.`);
     });
     return data;
   }
 
   /* ---------- 2. Render (generic: loops over arrays, no per-item markup) ---------- */
   function renderHero(p) {
-    document.title = `${p.fullName} | Portfolio`;
+    const fullName = typeof p.fullName === 'string' ? p.fullName.trim() : '';
+    document.title = fullName ? `${fullName} | Portfolio` : 'Portfolio';
     $('meta[name="description"]').setAttribute('content', p.siteDescription || p.tagline);
-    $('#brand').textContent = 'GM';
-    $('#hero-role').textContent = p.role;
-    $('#hero-name').textContent = p.heroName || "I'm a BSIT Student.";
+    const nameParts = fullName.split(/\s+/).filter(Boolean);
+    const firstInitial = nameParts.length ? Array.from(nameParts[0])[0] : '';
+    const lastInitial = nameParts.length > 1 ? Array.from(nameParts[nameParts.length - 1])[0] : '';
+    const initials = `${firstInitial}${lastInitial}`.toUpperCase();
+    const brand = $('#brand');
+    brand.textContent = initials;
+    brand.hidden = !initials;
+    const role = typeof p.role === 'string' ? p.role.trim() : '';
+    $('#hero-role').textContent = role;
+    $('#hero-name').textContent =
+      typeof p.heroName === 'string' && p.heroName.trim() ? p.heroName.trim() : fullName || role;
     $('#hero-tagline').textContent = p.tagline;
     const cta = $('#hero-cta');
     cta.textContent = p.ctaText;
     cta.setAttribute('href', p.ctaLink);
     const github = $('#hero-github');
     const githubLink = (window.portfolioSocialLinks || []).find(link => link.platform === 'GitHub');
-    if (githubLink) github.setAttribute('href', githubLink.url);
+    if (githubLink && typeof githubLink.url === 'string' && githubLink.url) {
+      github.textContent = githubLink.platform || githubLink.label || '';
+      github.setAttribute('href', githubLink.url);
+      github.hidden = !github.textContent;
+    } else {
+      github.textContent = '';
+      github.removeAttribute('href');
+      github.hidden = true;
+    }
     const img = $('#hero-img');
     img.setAttribute('src', p.profileImage);
     img.setAttribute('alt', p.profileAlt);
@@ -67,7 +93,17 @@
     ));
   }
 
-  function projectCard(pr) {
+  function projectSubjectText(project) {
+    const subject = typeof project.subject === 'string' ? project.subject.trim() : '';
+    if (!subject) return '';
+    const team = typeof project.team === 'string' ? project.team.trim() : '';
+    return team ? `${subject} · ${team}` : subject;
+  }
+
+  function projectCard(pr, index) {
+    const subject = projectSubjectText(pr);
+    const linkNote = typeof pr.linkNote === 'string' ? pr.linkNote.trim() : '';
+    const hasLink = Boolean((pr.links && pr.links.length) || pr.link);
     const projectLinks = (pr.links && pr.links.length
       ? pr.links.map(link => h('a', {
           class: 'link',
@@ -87,26 +123,29 @@
       h('button', {
         type: 'button',
         class: 'project-details',
-        'data-project': pr.title,
+        'data-index': String(index),
         text: 'View details'
       })
     ]);
     return h('article', { class: 'card project' },
       h('img', { src: pr.image, alt: pr.imageAlt || pr.title, width: '800', height: '500', loading: 'lazy' }),
       h('div', { class: 'card-body' },
-        pr.subject ? h('p', { class: 'project-subject', text: pr.subject + (pr.team ? ` · ${pr.team}` : '') }) : null,
+        subject ? h('p', { class: 'project-subject', text: subject }) : null,
         h('h3', { text: pr.title }),
         h('p', { text: pr.description }),
         h('ul', { class: 'chips small' }, pr.technologies.map(t => h('li', { text: t }))),
-        h('div', { class: 'project-links' }, projectLinks)
+        h('div', { class: 'project-links' },
+          !hasLink && linkNote ? h('span', { class: 'project-link-note', text: linkNote }) : null,
+          projectLinks
+        )
       )
     );
   }
 
-  function renderProjects(list) {
-    $('#projects-list').replaceChildren(...list.map(projectCard));
-    $('#projects-empty').hidden = list.length > 0;
-    $('#project-count').textContent = `Showing ${list.length} project${list.length === 1 ? '' : 's'}`;
+  function renderProjects(entries) {
+    $('#projects-list').replaceChildren(...entries.map(({ project, index }) => projectCard(project, index)));
+    $('#projects-empty').hidden = entries.length > 0;
+    $('#project-count').textContent = `Showing ${entries.length} project${entries.length === 1 ? '' : 's'}`;
   }
 
   function renderEducation(list) {
@@ -123,6 +162,7 @@
   }
 
   function renderContact(p, links) {
+    $('#contact-lead').textContent = p.contactIntro;
     const items = [
       h('li', {}, h('span', { class: 'contact-label', text: 'Email' }),
         h('a', { href: `mailto:${p.email}`, text: p.email })),
@@ -133,23 +173,29 @@
   }
 
   function renderFooter(p) {
-    $('#footer-text').textContent = `© ${new Date().getFullYear()} ${p.fullName}. All rights reserved.`;
+    const fullName = typeof p.fullName === 'string' ? p.fullName.trim() : '';
+    const year = new Date().getFullYear();
+    $('#footer-text').textContent = fullName
+      ? `© ${year} ${fullName}. All rights reserved.`
+      : `© ${year}`;
   }
 
   /* ---------- 3. Interactions ---------- */
   // Feature 1 + 2: project filter (buttons built from the data) and live search
   function setupProjectFilters(projects) {
     const techs = ['All', ...new Set(projects.flatMap(p => p.technologies))];
+    const indexedProjects = projects.map((project, index) => ({ project, index }));
     let activeTech = 'All';
     const search = $('#project-search');
 
     const apply = () => {
       const q = search.value.trim().toLowerCase();
-      renderProjects(projects.filter(p => {
+      const filtered = indexedProjects.filter(({ project: p }) => {
         const techOk = activeTech === 'All' || p.technologies.includes(activeTech);
         const text = `${p.title} ${p.description} ${p.technologies.join(' ')}`.toLowerCase();
         return techOk && text.includes(q);
-      }));
+      });
+      renderProjects(filtered);
     };
 
     const box = $('#project-filters');
@@ -227,26 +273,45 @@
     $('#projects-list').addEventListener('click', e => {
       const button = e.target.closest('.project-details');
       if (!button) return;
-      const project = projects.find(p => p.title === button.dataset.project);
-      if (!project) return;
+      const index = Number(button.dataset.index);
+      if (!Number.isInteger(index) || index < 0 || index >= projects.length) return;
+      const project = projects[index];
+      const subject = projectSubjectText(project);
 
       const links = (project.links || (project.link ? [{ label: 'View project', url: project.link }] : []))
         .map(link => h('a', { class: 'btn', href: link.url, target: '_blank', rel: 'noopener noreferrer', text: link.label }));
+      const linkNote = typeof project.linkNote === 'string' ? project.linkNote.trim() : '';
+      const hasLink = Boolean(links.length || project.link);
+      const image = typeof project.image === 'string' ? project.image.trim() : '';
+      const description = [project.details, project.description]
+        .find(value => typeof value === 'string' && value.trim())?.trim();
+      const technologies = Array.isArray(project.technologies)
+        ? project.technologies.filter(technology => typeof technology === 'string' && technology.trim())
+        : [];
+      const status = typeof project.status === 'string' ? project.status.trim() : '';
 
       content.replaceChildren(
-        h('img', { class: 'dialog-image', src: project.image, alt: project.imageAlt || project.title }),
-        h('p', { class: 'project-subject', text: project.subject + (project.team ? ` · ${project.team}` : '') }),
+        ...(image ? [h('img', { class: 'dialog-image', src: image, alt: project.imageAlt || project.title })] : []),
+        ...(subject ? [h('p', { class: 'project-subject', text: subject })] : []),
         h('h2', { id: 'project-dialog-title', text: project.title }),
-        h('p', { class: 'dialog-description', text: project.details || project.description }),
-        h('h3', { text: 'Technology' }),
-        h('ul', { class: 'chips' }, project.technologies.map(t => h('li', { text: t }))),
-        h('p', { class: 'project-status', text: project.status }),
-        h('div', { class: 'dialog-actions' }, links)
+        ...(description ? [h('p', { class: 'dialog-description', text: description })] : []),
+        ...(technologies.length ? [
+          h('h3', { text: 'Technology' }),
+          h('ul', { class: 'chips' }, technologies.map(t => h('li', { text: t })))
+        ] : []),
+        ...(status ? [h('p', { class: 'project-status', text: status })] : []),
+        ...(links.length ? [h('div', { class: 'dialog-actions' }, links)] : []),
+        ...(!hasLink && linkNote ? [h('p', { class: 'dialog-link-note', text: linkNote })] : [])
       );
       if (typeof dialog.showModal === 'function') dialog.showModal();
       else dialog.setAttribute('open', '');
     });
 
+    dialog.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      dialog.close();
+    });
     close.addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', e => {
       if (e.target === dialog) dialog.close();
