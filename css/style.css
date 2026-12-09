@@ -5,8 +5,8 @@
   --surface-strong: #1a1136;
   --text: #f8f6ff;
   --muted: #b9afd2;
-  --line: rgba(196, 176, 255, .14);
-  --accent: #9c6cff;
+  --line: #75638F;
+  --accent: #8050dd;
   --accent-2: #c7a8ff;
   --accent-deep: #5e36be;
   --on-accent: #ffffff;
@@ -23,12 +23,12 @@
   --text: #171725;
   --muted: #4B5563;
   --muted-secondary: #64748B;
-  --line: #E5E7EB;
+  --line: #858585;
   --accent: #6842C2;
   --accent-2: #5230A3;
   --accent-deep: #5230A3;
   --accent-soft: #F0EBFA;
-  --accent-border: #D7CCF1;
+  --accent-border: #8870B0;
   --accent-hover: #5230A3;
   --control-border: #8A8F98;
   --error-text: #B42318;
@@ -93,11 +93,22 @@ a { color: var(--accent-2); }
   color: var(--text);
   text-decoration: none;
   font-weight: 800;
-  background: radial-gradient(circle at 35% 30%, var(--accent-2), var(--accent-deep));
+  background: radial-gradient(circle at 35% 30%, var(--accent), var(--accent-deep));
   box-shadow: 0 0 24px rgba(156,108,255,.28);
 }
 .site-nav ul { display: flex; align-items: center; gap: .15rem; }
-.site-nav a { display: block; padding: .55rem .75rem; color: var(--muted); text-decoration: none; border-radius: 999px; font-size: .92rem; transition: .2s ease; }
+.site-nav a { position: relative; display: block; padding: .55rem .75rem; color: var(--muted); text-decoration: none; border-radius: 999px; font-size: .92rem; transition: .2s ease; }
+.site-nav a.active::after {
+  position: absolute;
+  right: .75rem;
+  bottom: .28rem;
+  left: .75rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text);
+  content: "";
+  pointer-events: none;
+}
 .site-nav a:hover, .site-nav a.active { color: var(--text); background: rgba(156,108,255,.12); }
 .header-actions { display: flex; gap: .5rem; }
 .icon-btn { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; }
@@ -214,6 +225,8 @@ section > h2 { margin-bottom: 2rem; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .to-top { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 50%; background: var(--accent-deep); color: #fff; cursor: pointer; box-shadow: 0 12px 30px rgba(94,54,190,.35); }
 .to-top[hidden] { display: none; }
+
+@media (min-width: 861px) and (max-width: 1240px) { .hero-figure::before { inset: -10% -4%; } }
 
 @media (max-width: 860px) {
   .menu-btn { display: grid; }
