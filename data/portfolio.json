@@ -91,6 +91,7 @@
       "image": "images/project1.jpg",
       "imageAlt": "Campus Lost and Found dashboard interface",
       "technologies": ["React", "Vite", "JavaScript", "Supabase", "PostgreSQL", "Edge Functions", "Supabase Auth", "Resend"],
+      "link": "https://github.com/Caeilanlightwood77/it109_emfv1/tree/emfv1-pmssystems",
       "links": [
         { "label": "Source repository is private", "url": "https://github.com/Caeilanlightwood77/it109_emfv1/tree/emfv1-pmssystems" }
       ],
