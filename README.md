@@ -141,7 +141,7 @@ The `screenshots/` folder contains 19 PNG screenshots: seven desktop captures at
 
 ## Credits and Acknowledgment
 
-The visual layout of this portfolio was informed by the supplied reference file `Portfolio Design (Community)/Portfolio Design (Community).pdf`. Its PDF title metadata is **Website Design**, and the file identifies Figma as the producer and creator software. The name **Ibrahim Memon** appears in the design content; however, the supplied material does not identify him in its metadata as the creator, so authorship could not be independently verified.
+The visual layout of this portfolio was informed by the supplied reference file `Portfolio Design (Community)/Portfolio Design (Community).pdf` (not included in this repository). Its PDF title metadata is **Website Design**, and the file identifies Figma as the producer and creator software. The name **Ibrahim Memon** appears in the design content; however, the supplied material does not identify him in its metadata as the creator, so authorship could not be independently verified.
 
 No original source URL was present in the supplied PDF or reference folder. License and usage terms could not be verified from the supplied material. This project does not claim that the reference is open-source or freely licensed.
 

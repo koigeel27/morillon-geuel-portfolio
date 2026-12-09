@@ -226,7 +226,7 @@ section > h2 { margin-bottom: 2rem; }
 .to-top { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 50%; background: var(--accent-deep); color: #fff; cursor: pointer; box-shadow: 0 12px 30px rgba(94,54,190,.35); }
 .to-top[hidden] { display: none; }
 
-@media (min-width: 861px) and (max-width: 1240px) { .hero-figure::before { inset: -10% -4%; } }
+@media (min-width: 861px) and (max-width: 1240px) { .hero-figure::before { inset: -10% -4%; } .hero-figure::after { right: -16px; } }
 
 @media (max-width: 860px) {
   .menu-btn { display: grid; }
