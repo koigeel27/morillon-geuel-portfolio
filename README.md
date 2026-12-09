@@ -60,24 +60,7 @@ Morillon_Geuel_AIBJ1/
 │   └── script.js
 ├── screenshots/
 │   ├── desktop.png
-│   ├── desktop-about-skills.png
-│   ├── desktop-skills.png
-│   ├── desktop-projects.png
-│   ├── desktop-projects-continued.png
-│   ├── desktop-education.png
-│   ├── desktop-contact.png
-│   ├── mobile.png
-│   ├── mobile-about-skills.png
-│   ├── mobile-about-continued.png
-│   ├── mobile-skills.png
-│   ├── mobile-skills-continued.png
-│   ├── mobile-projects.png
-│   ├── mobile-projects-2.png
-│   ├── mobile-projects-3.png
-│   ├── mobile-projects-4.png
-│   ├── mobile-education.png
-│   ├── mobile-education-continued.png
-│   └── mobile-contact.png
+│   └── mobile.png
 ├── index.html
 └── README.md
 ```
@@ -137,7 +120,7 @@ The following checks were run for this update:
 
 ## Screenshots
 
-`screenshots/desktop.png` (1440 x 900) and `screenshots/mobile.png` (390 x 844) were captured from the deployed site at https://koigeel27.github.io/morillon-geuel-portfolio/.
+`screenshots/desktop.png` (1917 x 1077) and `screenshots/mobile.png` (952 x 2049) are captures of the deployed site at https://koigeel27.github.io/morillon-geuel-portfolio/. The desktop capture shows the live URL in the browser address bar; the mobile capture was taken on a phone browser.
 
 ## Credits and Acknowledgment
 
