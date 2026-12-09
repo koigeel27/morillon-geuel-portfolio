@@ -132,12 +132,12 @@ The following checks were run for this update:
 - `node --check js/script.js` passed. `data/portfolio.json` parsed successfully; required root keys, all four projects and their required fields, exact education values, the Campus Lost & Found private-link note, and the AgriTrack links were verified.
 - With cache disabled, light and dark themes were checked at 1440 × 900, 768 × 1024, and 390 × 844. All sections rendered, the exact education years appeared, all images decoded (including `images/project1.jpg`), and there were no visible `undefined`/`null` values, console errors, or failed requests. Search opened the matching project details; Escape and the close button dismissed the dialog.
 - A browser-routed JSON response containing an additional project, skill, social link, and education record rendered all four additions without editing the saved JSON file.
-- Classic and overlay scrollbar measurements were taken in both themes at widths 861, 900, 1000, 1100, 1240, and 1440. The horizontal scroll range was 2 px at 861–1100 and 0 px at 1240 and 1440. Hero captures were saved outside the project folder at 1000 and 1100 px in both themes and scrollbar modes.
+- With cache disabled in Chrome using classic scrollbars, widths 861, 900, 1000, 1100, 1240, and 1440 px were checked in both themes. At each width, `document.documentElement.scrollWidth` equaled `document.documentElement.clientWidth`; after setting `document.documentElement.style.scrollBehavior` to `auto`, calling `scrollTo(300, 0)`, and waiting 400 ms, `scrollX` was 0. `innerWidth - clientWidth` was 15 px because of the classic vertical scrollbar; this is not horizontal overflow.
 - Screenshot sampling of the 2 px active-navigation underline measured 15.15:1 contrast in light mode and 16.71:1 in dark mode against the adjacent active-link background.
 
 ## Screenshots
 
-The `screenshots/` folder contains 19 PNG screenshots: seven desktop captures at 1440 × 900 and twelve mobile captures at 390 × 844. They cover the homepage, About section, interests and goals, skills, all four projects, education, contact, and footer. The original `desktop.png` and `mobile.png` are retained as the primary overview screenshots; the additional screenshots provide fuller documentation of the website's sections.
+The `screenshots/` folder contains 19 readable PNG files: seven desktop images at 1440 × 900 and twelve mobile images at 390 × 844. All 19 files were checked for PNG decoding and dimensions.
 
 ## Credits and Acknowledgment
 
