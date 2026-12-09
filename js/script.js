@@ -206,9 +206,16 @@
   // Feature 5: back-to-top button
   function setupBackToTop() {
     const btn = $('#back-to-top');
-    const toggle = () => { btn.hidden = window.scrollY < 600; };
+    const footer = $('.site-footer');
+    let footerVisible = false;
+    const toggle = () => { btn.hidden = window.scrollY < 600 || footerVisible; };
     window.addEventListener('scroll', toggle, { passive: true });
     btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    const footerObserver = new IntersectionObserver(([entry]) => {
+      footerVisible = entry.isIntersecting;
+      toggle();
+    });
+    footerObserver.observe(footer);
     toggle();
   }
 

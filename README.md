@@ -60,7 +60,24 @@ Morillon_Geuel_AIBJ1/
 │   └── script.js
 ├── screenshots/
 │   ├── desktop.png
-│   └── mobile.png
+│   ├── desktop-about-skills.png
+│   ├── desktop-skills.png
+│   ├── desktop-projects.png
+│   ├── desktop-projects-continued.png
+│   ├── desktop-education.png
+│   ├── desktop-contact.png
+│   ├── mobile.png
+│   ├── mobile-about-skills.png
+│   ├── mobile-about-continued.png
+│   ├── mobile-skills.png
+│   ├── mobile-skills-continued.png
+│   ├── mobile-projects.png
+│   ├── mobile-projects-2.png
+│   ├── mobile-projects-3.png
+│   ├── mobile-projects-4.png
+│   ├── mobile-education.png
+│   ├── mobile-education-continued.png
+│   └── mobile-contact.png
 ├── index.html
 └── README.md
 ```
@@ -130,14 +147,14 @@ Additional checks before submission should include:
 
 ## Screenshots
 
-The `screenshots/` folder contains the desktop and mobile screenshots prepared for project documentation and submission.
+The `screenshots/` folder contains 19 PNG screenshots: seven desktop captures at 1440 × 900 and twelve mobile captures at 390 × 844. They cover the homepage, About section, interests and goals, skills, all four projects, education, contact, and footer. The original `desktop.png` and `mobile.png` are retained as the primary overview screenshots; the additional screenshots provide fuller documentation of the website's sections.
 
 ## Credits and Acknowledgment
 
-The visual design reference for this portfolio was adapted from the supplied **Portfolio Design (Community)** reference material, originally associated with Ibrahim Memon.
+The visual design of this portfolio was inspired by the supplied **Portfolio Design (Community)** reference material. The original reference displays the name **Ibrahim Memon** and identifies the design as a software engineer portfolio.
 
-The reference was used for design inspiration and selected visual elements. The portfolio content, personal information, project descriptions, JSON-driven architecture, and website implementation were adapted and developed for this IT 110 Final Project.
+Selected visual elements and layout ideas were used as design inspiration. The personal information, portfolio content, project descriptions, JSON-driven architecture, and website implementation were adapted and developed for this IT 110 Final Project.
 
-**Original design reference:** Portfolio Design (Community) — Ibrahim Memon.
+**Original reference:** Portfolio Design (Community) — Website Design (Figma PDF).
 
-All original design ownership and applicable licensing rights remain with their respective creators.
+The original reference and its design elements remain attributable to their respective creators and rights holders. This project does not claim ownership of the original reference design.
