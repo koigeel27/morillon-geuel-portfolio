@@ -7,6 +7,7 @@
     "profileImage": "images/profile.jpg",
     "profileAlt": "Portrait of Geuel Morillon",
     "email": "geuelmorillon@gmail.com",
+    "contactIntro": "I'm always open to connecting with fellow developers, collaborating on projects, and exploring opportunities to learn and grow. Feel free to reach out through any of the platforms below.",
     "ctaText": "See my projects",
     "ctaLink": "#projects",
     "siteDescription": "Personal portfolio of Geuel Morillon, a third-year BSIT student at Caraga State University.",
@@ -49,7 +50,7 @@
   "skills": [
     { "category": "Programming Languages & Web Technologies", "items": ["HTML", "CSS", "JavaScript", "TypeScript", "PHP", "Python", "SQL"] },
     { "category": "Frameworks & Backend Technologies", "items": ["React", "Vite", "Vue", "Nuxt", "Pinia", "Node.js", "NestJS", "Flask", "Supabase"] },
-    { "category": "Databases", "items": ["PostgreSQL", "MySQL"] },
+    { "category": "Databases", "items": ["PostgreSQL", "MySQL", "Supabase"] },
     { "category": "Development & Testing Tools", "items": ["Git", "GitHub", "VS Code", "Postman", "XAMPP", "pgAdmin"] },
     { "category": "Productivity & Automation", "items": ["Microsoft Office", "Google Workspace", "Canva", "Notion", "Trello", "Zapier", "Make"] }
   ],
@@ -57,25 +58,25 @@
     {
       "institution": "Caraga State University - Main Campus",
       "program": "Bachelor of Science in Information Technology - Third Year, Section AIBJ1",
-      "years": "Currently Pursuing",
+      "years": "2024 – Present",
       "description": "College of Computing and Information Sciences (CCIS). Coursework and projects focus on information technology, web development, databases, backend systems, and software solutions."
     },
     {
       "institution": "Butuan City Senior High School - Stand Alone",
       "program": "Science, Technology, Engineering, and Mathematics (STEM)",
-      "years": "Senior High School",
+      "years": "2021 – 2023",
       "description": "Completed senior high school under the STEM strand."
     },
     {
       "institution": "Butuan City School of Arts and Trades - Taguibo Campus",
-      "years": "Junior High School",
-      "program": "School Attended",
+      "years": "2018 – 2021",
+      "program": "Junior High School",
       "description": "Previously attended this campus before continuing studies at Butuan City Senior High School - Stand Alone."
     },
     {
       "institution": "Pianing Elementary School",
       "program": "Elementary Education",
-      "years": "Elementary",
+      "years": "2011 – 2017",
       "description": "Completed elementary education."
     }
   ],
@@ -87,10 +88,11 @@
       "description": "A university-focused platform for reporting, discovering, and claiming lost items, with workflows designed to support item recovery and return.",
       "details": "A microservice-oriented React and Vite application organized around Accounts, Items, and Claims services. Supabase provides authentication and hosted data services, with Edge Functions, PostgreSQL RPC, signed webhooks, audit logging, private image storage, and a system health coordinator.",
       "status": "Academic implementation; outstanding live smoke and security acceptance tests remain.",
-      "image": "images/project1.png",
+      "image": "images/project1.jpg",
       "imageAlt": "Campus Lost and Found dashboard interface",
       "technologies": ["React", "Vite", "JavaScript", "Supabase", "PostgreSQL", "Edge Functions", "Supabase Auth", "Resend"],
-      "link": "https://github.com/Caeilanlightwood77/it109_emfv1/tree/emfv1-pmssystems"
+      "link": "",
+      "linkNote": "Source repository is private"
     },
     {
       "title": "AgriTrack - Harvest Logbook",
@@ -104,7 +106,8 @@
       "links": [
         { "label": "Frontend Repository", "url": "https://github.com/koigeel27/agritrack-frontend" },
         { "label": "Backend Repository", "url": "https://github.com/koigeel27/agritrack-api" }
-      ]
+      ],
+      "link": "https://github.com/koigeel27/agritrack-frontend"
     },
     {
       "title": "Student Management REST API",
